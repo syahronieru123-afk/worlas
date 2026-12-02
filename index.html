@@ -1,169 +1,108 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WORLAS.IT INOVASI - Syahroni Eru Wahyu Aji</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MABLE.GG - TKJ Adventure</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b1220;color:#fff}
-a{color:inherit;text-decoration:none}
-.topbar{background:#0f172a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900}
-.logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
-.topbar button{background:#22c55e;color:#000;border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer}
-.hero{padding:28px 16px;display:grid;gap:18px}
-@media(min-width:800px){.hero{grid-template-columns:1.2fr .8fr;max-width:1100px;margin:auto;padding:40px 20px}}
-.badge{background:#1e293b;display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;color:#a7f3d0}
-.hero h1{font-size:38px;line-height:1.1;margin:14px 0}
-.hero h1 span{color:#22c55e}
-.hero p{color:#cbd5e1;line-height:1.6}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{padding:12px 18px;border-radius:999px;font-weight:800;border:0;cursor:pointer}
-.btn-green{background:#22c55e;color:#000}
-.btn-white{background:#fff;color:#000}
-.hero-card{background:linear-gradient(135deg,#22c55e,#0ea5e9);border-radius:20px;padding:22px;text-align:center}
-.hero-card img{width:100%;max-width:280px;border-radius:16px;background:#fff}
-.hero-card h2{margin-top:12px;font-size:26px}
-.hero-card p{color:#ecfdf5}
-.section{max-width:1100px;margin:auto;padding:20px}
-.card{background:#111c33;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:16px}
-.card h3{margin-bottom:8px}
-.card p{color:#cbd5e1;line-height:1.6;font-size:14px}
-.grid{display:grid;gap:14px}
-@media(min-width:800px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.price{font-size:24px;font-weight:900;color:#22c55e;margin:10px 0}
-.small{font-size:13px;color:#94a3b8}
-input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:8px}
-label{font-size:13px;color:#cbd5e1}
-.tool{display:flex;gap:12px;background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:12px;margin-top:10px}
-.tool b{font-size:32px}
-.footer{text-align:center;padding:24px;color:#94a3b8;font-size:13px}
-</style>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="logo"><img src="worlas_logo_1.png" alt="Worlas"> WORLAS.IT INOVASI</div>
-  <button onclick="document.getElementById('sosmed').scrollIntoView({behavior:'smooth'})">🌐 Sosial Media</button>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0a1628;color:white}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:#0b1e3a}
+.logo{font-weight:900;font-size:22px}.logo span{color:#22d3ee}.badge{background:#1e3a5f;padding:6px 10px;border-radius:20px;font-size:12px}
+.hero{text-align:center;padding:28px 16px}.hero h1{font-size:42px;margin:6px 0}.hero h1 span{color:#22d3ee}
+.btn{display:inline-block;background:#22d3ee;color:#062a33;font-weight:800;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;margin:6px}
+.btn2{background:#1e3a5f;color:white}.card{background:#12294a;border-radius:16px;padding:16px;margin:12px}
+.wrap{max-width:980px;margin:auto;padding:0 14px 30px}
+.hidden{display:none!important}
+/* TOKO */
+.shop{position:relative;height:420px;background:linear-gradient(#2b6cb0,#8fb8dd 55%,#c9a87a 55%,#a97e4f);border-radius:18px;overflow:hidden;border:3px solid #1e3a5f}
+.floor{position:absolute;bottom:0;left:0;right:0;height:45%;background:#d9b78c}
+.counter{position:absolute;right:18px;top:110px;width:230px;height:110px;background:#7a4a1f;border-radius:10px;text-align:center;padding-top:10px}
+.kasir{font-size:52px}.meja{position:absolute;left:20px;top:120px;width:200px;height:100px;background:#2d3748;border-radius:10px;text-align:center;padding-top:12px}
+.rak{position:absolute;left:270px;top:70px;background:#1e3a5f;padding:8px 12px;border-radius:10px}
+/* KARAKTER */
+#char{position:absolute;left:380px;top:280px;width:56px;text-align:center;transition:transform .08s;z-index:5}
+#char .body{font-size:52px;line-height:1;display:block;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))}
+#char .shadow{width:44px;height:10px;background:rgba(0,0,0,.35);border-radius:50%;margin:2px auto}
+#char.walking .body{animation:walk .28s infinite alternate}
+@keyframes walk{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+#char.left .body{transform:scaleX(-1)}#char.left.walking .body{animation:walkL .28s infinite alternate}
+@keyframes walkL{from{transform:scaleX(-1) translateY(0) rotate(-4deg)}to{transform:scaleX(-1) translateY(-7px) rotate(4deg)}}
+.bubble{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:white;color:#111;padding:6px 9px;border-radius:10px;font-size:12px;white-space:nowrap;display:none}
+.joy{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.55);padding:8px;border-radius:50px;z-index:10}
+.joy button{width:52px;height:52px;border-radius:50%;border:0;font-size:22px;background:white;cursor:pointer;touch-action:none}
+.joy button:active{background:#22d3ee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.item{background:#0b1e3a;padding:14px;border-radius:12px;cursor:pointer;border:2px solid transparent}.item.done{border-color:#22d3ee;background:#0e3a4a}
+.wire{padding:10px;margin:6px 0;border-radius:10px;background:#1e3a5f;cursor:pointer}.wire.ok{background:#0f766e}
+input,select{width:100%;padding:11px;border-radius:10px;border:0;margin:6px 0}
+small{color:#a8c0d8}
+</style></head><body>
+<header><div class="logo">MABLE<span>.GG</span></div><div class="badge">XII TJKT 1 • TKJ ADVENTURE</div></header>
+<div class="wrap">
+<div id="home">
+<div class="hero"><div>🎓 SMKN 12 MALANG</div><h1>Jadi Teknisi<br><span>Hebat.</span></h1><p>Belajar TKJ sambil main game. Rakit PC, Kabel LAN, dan jaga toko servis.</p>
+<button class="btn" onclick="show('toko')">▶ MAIN GAME 3D - MASUK TOKO</button><br>
+<button class="btn btn2" onclick="show('rakit')">🖥️ Rakit PC</button>
+<button class="btn btn2" onclick="show('lan')">🔌 Kabel LAN</button>
+<button class="btn btn2" onclick="show('belajar')">📚 Belajar Komponen</button></div>
+<div class="card">💰 <b>Koin:</b> <span id="koinHome">0</span> &nbsp; | &nbsp; ⭐ <b>Skor:</b> <span id="skorHome">0</span> &nbsp; | &nbsp; 🏆 <b>Level:</b> <span id="levelHome">Magang</span></div>
 </div>
 
-<div class="hero">
-  <div>
-    <span class="badge">SMKN 12 MALANG • XI TJKT 1 • PKL LJN</span>
-    <h1>Karya <span>SYAHRONI ERU<br>WAHYU AJI</span><br>untuk UKK & Bisnis Digital.</h1>
-    <p>Halo, saya Syahroni Eru Wahyu Aji. Web ini untuk laporan PKL di PT Lintas Jaringan Nusantara, jasa splicer fiber optik, jasa bikin web, jasa bikin game, dan produk digital saya.</p>
-    <div class="btns">
-      <a href="https://mable.gg/u/mb0e9hx1?locale=en" target="_blank"><button class="btn btn-green">🎮 Mainkan Game Saya</button></a>
-      <a href="laporan-pkl.docx" download><button class="btn btn-white">📄 Download Laporan PKL</button></a>
-    </div>
-    <p class="small" style="margin-top:12px">NIS: 9192 • PT Lintas Jaringan Nusantara Subnet Malang • 05 Jan - 30 Juni 2026</p>
-  </div>
-  <div class="hero-card">
-    <img src="worlas_logo_1.png" alt="Worlas Logo">
-    <h2>WORLAS.IT INOVASI</h2>
-    <p>Jaringan • Web • Game • Digital</p>
-    <p style="margin-top:10px;font-size:13px">by Syahroni Eru Wahyu Aji</p>
-  </div>
+<!-- TOKO -->
+<div id="toko" class="hidden">
+<h2>🏪 Toko Servis MABLE.GG</h2><p>Jalan pakai tombol di layar. Dekati meja / kasir lalu klik tombol aksinya.</p>
+<div class="shop" id="shop">
+<div class="rak">🧰 RAK KOMPONEN<br><small>RAM • SSD • LAN</small></div>
+<div class="meja">🖥️ MEJA SERVIS<br><button class="btn" style="padding:8px 12px" onclick="servis()">Mulai Servis</button></div>
+<div class="counter"><div class="kasir">🧑‍💼</div><b>KASIR</b><br><button class="btn" style="padding:8px 12px" onclick="bayar()">Bayar di Kasir</button></div>
+<div class="floor"></div>
+<div id="char"><div class="bubble" id="bubble">Halo!</div><span class="body">🧑‍🔧</span><div class="shadow"></div></div>
+<div class="joy"><button id="bL">◀</button><div><button id="bU">▲</button><br><button id="bD">▼</button></div><button id="bR">▶</button></div>
+</div>
+<p id="pesanToko" class="card">Pelanggan: "Mas, PC ku gak nyala..." - Dekati Meja Servis lalu klik Mulai Servis.</p>
+<button class="btn btn2" onclick="show('home')">← Kembali</button>
+<button class="btn" onclick="show('rakit')">Ke Rakit PC →</button>
 </div>
 
-<div class="section">
-  <div class="card">
-    <h3>📄 Laporan PKL - PT Lintas Jaringan Nusantara</h3>
-    <p>Laporan lengkap PKL saya di Lintas Jaringan Nusantara Subnet Malang. Mulai dari Router, NOC, Customer Service, sampai aktivitas kerja harian.</p>
-    <div class="btns">
-      <a href="laporan-pkl.docx" download><button class="btn btn-green">Download Laporan (DOCX)</button></a>
-      <a href="https://wa.me/6281554246103?text=Halo%20Aji,%20saya%20mau%20tanya%20laporan%20PKL" target="_blank"><button class="btn btn-white">Tanya via WA</button></a>
-    </div>
-    <p class="small">Cara pasang: upload file laporan kamu ke GitHub dengan nama <b>laporan-pkl.docx</b> di folder yang sama dengan index.html</p>
-  </div>
+<!-- RAKIT PC -->
+<div id="rakit" class="hidden"><h2>🖥️ Rakit PC - Kayak Beneran</h2><p>Klik komponen sesuai urutan. Kalau benar, komponen terpasang.</p>
+<div class="card">Progress: <span id="prog">0 / 6</span></div>
+<div class="grid" id="pcList"></div>
+<div class="card" id="pcInfo">Klik <b>Processor</b> dulu untuk mulai.</div>
+<button class="btn hidden" id="nyalaBtn" onclick="nyalakan()">⚡ Nyalakan PC</button>
+<button class="btn btn2" onclick="show('home')">← Kembali</button></div>
 
-  <h2 style="margin:18px 0 12px">🛒 Produk Saya - Harga 10-20 Ribu</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>1. Jasa Membuat Web</h3>
-      <p>Dibuat pakai Lovable.dev. Cocok untuk web portofolio, web jualan, web link. Bisa request warna & tulisan. Jadi 1-2 hari.</p>
-      <div class="price">Rp 15.000</div>
-      <a href="https://lovable.dev/dashboard" target="_blank"><button class="btn btn-green" style="width:100%">Lihat Contoh Web</button></a>
-      <a href="https://wa.me/6281554246103?text=Halo%20Aji,%20saya%20mau%20pesan%20Jasa%20Bikin%20Web%20Rp15.000" target="_blank"><button class="btn btn-white" style="width:100%;margin-top:8px">Pesan via WA</button></a>
-      <p class="small">Ganti link di atas ke link .lovable.app publik kamu kalau sudah publish.</p>
-    </div>
-    <div class="card">
-      <h3>2. Jasa Membuat Game</h3>
-      <p>Dibuat pakai Mable.gg. Game 3D simple yang bisa langsung dimainkan di HP. Bisa request tema: balapan, petualangan, dll.</p>
-      <div class="price">Rp 20.000</div>
-      <a href="https://mable.gg/u/mb0e9hx1?locale=en" target="_blank"><button class="btn btn-green" style="width:100%">Mainkan Game Saya</button></a>
-      <a href="https://wa.me/6281554246103?text=Halo%20Aji,%20saya%20mau%20pesan%20Jasa%20Bikin%20Game%20Mable%20Rp20.000" target="_blank"><button class="btn btn-white" style="width:100%;margin-top:8px">Pesan via WA</button></a>
-    </div>
-    <div class="card">
-      <h3>3. Produk di Lynk.id</h3>
-      <p>Produk digital saya di Lynk.id. Belinya langsung lewat Lynk, tanpa chat, langsung download.</p>
-      <div class="price">Rp 10.000</div>
-      <a href="https://lynk.id/admin/my-lynks/home" target="_blank"><button class="btn btn-green" style="width:100%">Beli di Lynk.id</button></a>
-      <a href="https://wa.me/6281554246103?text=Halo%20Aji,%20saya%20mau%20tanya%20produk%20Lynk%20Rp10.000" target="_blank"><button class="btn btn-white" style="width:100%;margin-top:8px">Tanya via WA</button></a>
-      <p class="small">Ganti link di atas ke link publik lynk.id kamu, jangan link admin.</p>
-    </div>
-  </div>
+<!-- LAN -->
+<div id="lan" class="hidden"><h2>🔌 Rakit Kabel LAN</h2><p>Pilih tipe: <select id="tipeLan"><option value="B">Straight - T568B (PC ke Switch)</option><option value="A">Straight - T568A</option></select></p>
+<p>Klik warna sesuai urutan yang benar:</p><div id="lanList"></div>
+<div class="card" id="lanInfo">Urutan T568B: Putih Orange - Orange - Putih Hijau - Biru - Putih Biru - Hijau - Putih Coklat - Coklat</div>
+<button class="btn" onclick="resetLan()">Ulangi</button><button class="btn btn2" onclick="show('home')">← Kembali</button></div>
 
-  <div class="card" id="splicer">
-    <h3>🔧 Splicer Fiber Optik - Lengkap + Form Splicer</h3>
-    <p>Splicer adalah proses menyambung 2 kabel fiber optik agar sinyal internet tidak putus. Di PKL saya belajar ini di Lintas Jaringan Nusantara.</p>
-    <div class="tool"><b>1️⃣</b><div><b>Fusion Splicer</b><br><span class="small">Alat utama untuk menyambung serat fiber dengan panas. Hasil sambungan paling kuat & loss kecil.</span></div></div>
-    <div class="tool"><b>2️⃣</b><div><b>Cleaver / Pemotong Fiber</b><br><span class="small">Untuk memotong ujung fiber biar rata 90 derajat. Kalau miring, sambungan gagal.</span></div></div>
-    <div class="tool"><b>3️⃣</b><div><b>Stripper</b><br><span class="small">Untuk mengupas jaket kabel & coating fiber tanpa merusak serat dalamnya.</span></div></div>
-    <div class="tool"><b>4️⃣</b><div><b>Alkohol + Tissue</b><br><span class="small">Untuk membersihkan fiber dari kotoran & minyak sebelum disambung.</span></div></div>
-    <div class="tool"><b>5️⃣</b><div><b>Protection Sleeve</b><br><span class="small">Pelindung sambungan, dipanaskan di heater splicer biar sambungan aman & tidak patah.</span></div></div>
-    <p style="margin-top:14px"><b>Cara Kerja:</b> Kupas kabel → Bersihkan → Potong pakai Cleaver → Masukkan ke Fusion Splicer → Splicing → Cek Loss → Pasang Sleeve → Selesai. Hasil bagus kalau Loss &lt; 0.05 dB.</p>
-
-    <h3 style="margin-top:18px">📝 Form Splicer - Pesan / Tanya Jasa Splicer</h3>
-    <label>Nama Kamu</label>
-    <input id="sp-nama" placeholder="Contoh: Budi">
-    <label>Mau pesan / tanya apa?</label>
-    <select id="sp-jenis">
-      <option>Tanya Cara Splicer</option>
-      <option>Pesan Jasa Splicer - Perbaiki Internet Putus</option>
-      <option>Pesan Jasa Tarik Kabel Fiber</option>
-      <option>Lainnya</option>
-    </select>
-    <label>Pesan</label>
-    <textarea id="sp-pesan" rows="3" placeholder="Lokasi kamu dimana? Internetnya kenapa?"></textarea>
-    <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="kirimSplicer()">Kirim ke WhatsApp Aji</button>
-  </div>
-
-  <div class="card" id="sosmed">
-    <h3>🌐 Form Sosial Media - Semua Jadi 1</h3>
-    <p>Semua sosial media saya jadi 1 di sini. Klik aja, langsung kebuka.</p>
-    <div class="grid" style="margin-top:12px">
-      <a href="https://instagram.com/ajiwahyu22" target="_blank"><button class="btn btn-white" style="width:100%">📸 Instagram<br>@ajiwahyu22</button></a>
-      <a href="https://tiktok.com/@eruaja" target="_blank"><button class="btn btn-white" style="width:100%">🎵 TikTok<br>@eruaja</button></a>
-      <a href="https://youtube.com/@syahronieru" target="_blank"><button class="btn btn-white" style="width:100%">▶️ YouTube<br>syahroni eru</button></a>
-      <a href="https://wa.me/6281554246103" target="_blank"><button class="btn btn-green" style="width:100%">💬 WhatsApp<br>081554246103</button></a>
-    </div>
-    <h3 style="margin-top:18px">Kirim Pesan Cepat</h3>
-    <label>Nama Kamu</label>
-    <input id="sm-nama" placeholder="Nama kamu">
-    <label>Mau tanya apa?</label>
-    <textarea id="sm-pesan" rows="2" placeholder="Mau pesan web / game / splicer?"></textarea>
-    <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="kirimSosmed()">Kirim ke WA Aji</button>
-  </div>
+<!-- BELAJAR -->
+<div id="belajar" class="hidden"><h2>📚 Belajar Komponen</h2><div class="grid" id="belajarList"></div><button class="btn btn2" onclick="show('home')">← Kembali</button></div>
 </div>
-
-<div class="footer">WORLAS.IT INOVASI © 2026 • Syahroni Eru Wahyu Aji • SMKN 12 Malang • XI TJKT 1<br>IG @ajiwahyu22 • TikTok @eruaja • YouTube syahroni eru • WA 081554246103</div>
-
 <script>
-function kirimSplicer(){
-  var n=document.getElementById('sp-nama').value;
-  var j=document.getElementById('sp-jenis').value;
-  var p=document.getElementById('sp-pesan').value;
-  var teks="Halo Aji, saya "+n+" mau "+j+". Pesan: "+p;
-  window.open("https://wa.me/6281554246103?text="+encodeURIComponent(teks),"_blank");
-}
-function kirimSosmed(){
-  var n=document.getElementById('sm-nama').value;
-  var p=document.getElementById('sm-pesan').value;
-  var teks="Halo Aji, saya "+n+". "+p;
-  window.open("https://wa.me/6281554246103?text="+encodeURIComponent(teks),"_blank");
-}
-</script>
-</body>
-</html>
+let koin=0,skor=0, x=380,y=280, speed=8, moving=false, dir='right';
+let char=document.getElementById('char'), bubble=document.getElementById('bubble');
+function show(id){['home','toko','rakit','lan','belajar'].forEach(v=>document.getElementById(v).classList.toggle('hidden',v!==id)); window.scrollTo(0,0)}
+function updateScore(){document.getElementById('koinHome').innerText=koin;document.getElementById('skorHome').innerText=skor;document.getElementById('levelHome').innerText=skor>=300?'Teknisi Pro':skor>=100?'Teknisi Junior':'Magang'}
+function move(dx,dy,d){x=Math.max(10,Math.min(820, x+dx)); y=Math.max(140,Math.min(320, y+dy)); char.style.left=x+'px'; char.style.top=y+'px'; if(d==='left') char.classList.add('left'); else if(d==='right') char.classList.remove('left'); char.classList.add('walking'); moving=true; setTimeout(()=>{char.classList.remove('walking')},180); say(d==='left'?'Jalan ke kiri...':d==='right'?'Jalan ke kanan...':'Jalan...')}
+function say(t){bubble.style.display='block'; bubble.innerText=t; clearTimeout(window._b); window._b=setTimeout(()=>bubble.style.display='none',1200)}
+function hold(btn,dx,dy,d){let iv; const s=e=>{e.preventDefault(); move(dx,dy,d); iv=setInterval(()=>move(dx,dy,d),90)}; const st=()=>clearInterval(iv); btn.addEventListener('pointerdown',s); btn.addEventListener('pointerup',st); btn.addEventListener('pointerleave',st);}
+hold(document.getElementById('bL'),-speed,0,'left'); hold(document.getElementById('bR'),speed,0,'right'); hold(document.getElementById('bU'),0,-speed,'up'); hold(document.getElementById('bD'),0,speed,'down');
+function servis(){say('Cek PC dulu...'); document.getElementById('pesanToko').innerHTML='🔧 Diagnosa: PC tidak nyala karena RAM kendor. <b>Kamu berhasil pasang ulang RAM!</b> +50 skor. Sekarang ke Kasir untuk bayar.'; skor+=50; updateScore()}
+function bayar(){if(skor<50){say('Servis dulu!');return} koin+=50000; skor+=50; document.getElementById('pesanToko').innerHTML='🧾 <b>STRUK:</b> Servis RAM - Rp 50.000 - LUNAS! Terima kasih. Koin kamu: Rp '+koin; say('Lunas! Makasih kak!'); updateScore()}
+// RAKIT PC
+let pcs=[['Processor','Otak komputer. Pasang pelan-pelan, samakan segitiga emasnya.'],['RAM','Memori sementara. Tekan sampai bunyi KLIK di kedua sisi.'],['SSD','Penyimpanan cepat. Bikin booting 10 detik.'],['VGA','Kartu grafis. Untuk game & desain.'],['PSU','Power Supply. Kasih listrik ke semua komponen.'],['Kabel Power','Kabel terakhir. Cek semua sudah kencang.']];
+let pcStep=0; let pcDiv=document.getElementById('pcList');
+pcs.forEach((p,i)=>{let d=document.createElement('div'); d.className='item'; d.id='pc'+i; d.innerHTML=' <b>'+(i+1)+'. '+p[0]+'</b><br><small>'+p[1]+'</small>'; d.onclick=()=>{if(i!==pcStep){document.getElementById('pcInfo').innerHTML='❌ Belum urutannya! Sekarang harus pasang <b>'+pcs[pcStep][0]+'</b> dulu.'; return} d.classList.add('done'); pcStep++; document.getElementById('prog').innerText=pcStep+' / 6'; document.getElementById('pcInfo').innerHTML='✅ <b>'+p[0]+' terpasang!</b> '+p[1]; skor+=20; updateScore(); if(pcStep===6) document.getElementById('nyalaBtn').classList.remove('hidden')}; pcDiv.appendChild(d)});
+function nyalakan(){document.getElementById('pcInfo').innerHTML='🎉 <b>PC NYALA!</b> Booting... Windows jalan! Kamu resmi jadi Teknisi! +100 skor.'; skor+=100; updateScore()}
+// LAN
+let colorsB=['Putih Orange','Orange','Putih Hijau','Biru','Putih Biru','Hijau','Putih Coklat','Coklat'];
+let colorsA=['Putih Hijau','Hijau','Putih Orange','Biru','Putih Biru','Orange','Putih Coklat','Coklat'];
+let lanStep=0; function renderLan(){let list=document.getElementById('lanList'); list.innerHTML=''; let tipe=document.getElementById('tipeLan').value; let arr=tipe==='B'?colorsB:colorsA; // acak tampilan tapi urutan benar dicek
+let shuffled=[...arr].sort(()=>Math.random()-0.5); shuffled.forEach(c=>{let d=document.createElement('div'); d.className='wire'; d.innerText=c; d.onclick=()=>{if(c===arr[lanStep]){d.classList.add('ok'); lanStep++; document.getElementById('lanInfo').innerText='✅ Benar! Lanjut: '+lanStep+'/8'; if(lanStep===8){document.getElementById('lanInfo').innerText='🎉 KABEL JADI! Crimping sukses, LAN Tester nyala 1-2-3-4-5-6-7-8. +100 skor'; skor+=100; updateScore()}} else document.getElementById('lanInfo').innerText='❌ Salah! Urutan ke-'+(lanStep+1)+' harusnya: '+arr[lanStep]}; list.appendChild(d)}}
+document.getElementById('tipeLan').onchange=()=>{lanStep=0; renderLan()}; function resetLan(){lanStep=0; renderLan()}
+renderLan();
+// BELAJAR
+let belajar=[['Motherboard','Papan utama, semua komponen nempel di sini.'],['Processor','Otak komputer, ngitung semua perintah.'],['RAM','Ingatan sementara, makin besar makin ngebut.'],['SSD','Penyimpanan super cepat.'],['Switch','Bagi koneksi LAN ke banyak PC.'],['Router','Bagi internet + WiFi.'],['Tang Crimping','Alat pasang konektor RJ45 ke kabel LAN.'],['LAN Tester','Alat tes kabel LAN nyambung atau tidak.']];
+let bl=document.getElementById('belajarList'); belajar.forEach(b=>{let d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+b[0]+'</b><br>'+b[1]; bl.appendChild(d)});
+updateScore();
+</script></body></html>
